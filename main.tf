@@ -1,61 +1,48 @@
 provider "azurerm" { 
  tenant_id   = var.tenant_id
  subscription_id = var.subscription_id
- # Prevents automatic registration of resource providers
  resource_provider_registrations = "none"
  features {} 
 } 
 
- # Create Storage Account 
 resource "azurerm_storage_account" "sg1" { 
- name      =  "csestologojohnd" #add your name to make it unique. Can only consist of lowercase letters and numbers, and must be between 3 and 24 characters long.
+ name      =  "csestologojohnd"
  resource_group_name   =  var.rg_name
  location     =  var.location
- # Performance tier: Standard (HDD-backed)
- account_tier    =  "Standard" 
-  # Replication strategy:
-  # LRS = Locally Redundant Storage
- account_replication_type =  "LRS" 
- # Allows public access to blobs/containers
+ account_tier    =  "Standard"
+ account_replication_type =  "LRS"
  allow_nested_items_to_be_public = true 
 } 
-# Create a Blob inside the Storage Account
+
 resource "azurerm_storage_container" "newcontainer1" { 
  name     =  "container-logo" 
  storage_account_id =  azurerm_storage_account.sg1.id
- # Access level: "blob"    = anonymous read access to blobs only
  container_access_type =  "blob" 
 } 
 
 # Create Storage Account 
 resource "azurerm_storage_account" "sg2" { 
- name      =  "cselogsjohnd" #add your team name to make it unique. Can only consist of lowercase letters and numbers, and must be between 3 and 24 characters long.
+ name      =  "cselogsjohnd"
  resource_group_name   =  var.rg_name
  location     =  var.location
- # Performance tier: Standard (HDD-backed)
- account_tier    =  "Standard" 
-  # Replication strategy:
-  # LRS = Locally Redundant Storage
- account_replication_type =  "LRS" 
- # Allows public access to blobs/containers
+ account_tier    =  "Standard"
+ account_replication_type =  "LRS"
  allow_nested_items_to_be_public = true 
-} 
-# Create a Blob inside the Storage Account
+}
+
 resource "azurerm_storage_container" "newcontainer2" { 
  name     =  "container-logs" 
  storage_account_id =  azurerm_storage_account.sg2.id
- # Access level: "blob"    = anonymous read access to blobs only
  container_access_type =  "blob" 
 } 
 
 # Create MySQL Server 
 resource "azurerm_mysql_flexible_server" "serverformation1" { 
-name    =  "serveriacjohnd" #add your team name to make it unique. Can only consist of lowercase letters and numbers, and must be between 3 and 24 characters long.
-
-location    =  var.location 
-resource_group_name  =  var.rg_name  
-administrator_login   =  "adminformation" 
-administrator_password =  "formationCodingGame0!" 
+ name    =  "serveriacjohnd"
+ location    =  var.location 
+ resource_group_name  =  var.rg_name  
+ administrator_login   =  "adminformation" 
+ administrator_password =  "formationCodingGame0!" 
  sku_name =  "B_Standard_B1ms" 
  version =  "8.0.21" 
  geo_redundant_backup_enabled = false 
